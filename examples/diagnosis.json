@@ -1,0 +1,226 @@
+{
+  "question_id": "Q-AG-001",
+  "student_id": "s001",
+  "tags": {
+    "modules": [
+      "M-AGRI"
+    ],
+    "module_names": [
+      "农业"
+    ],
+    "type": "区位分析",
+    "dimensions": [
+      "自然-气候",
+      "自然-地形",
+      "自然-土壤",
+      "社科-市场",
+      "社科-交通"
+    ],
+    "dimension_count": 5,
+    "point_count": 5,
+    "constraints": {
+      "angle": [],
+      "polarity": "优势",
+      "region": "滇南某县"
+    },
+    "difficulty": 3,
+    "total_score": 10.0,
+    "source": {
+      "modules": "declared",
+      "type": "declared"
+    },
+    "confidence": 0.98,
+    "warnings": [],
+    "inferred_modules": [
+      {
+        "id": "M-IND",
+        "name": "工业",
+        "score": 3.25
+      },
+      {
+        "id": "M-AGRI",
+        "name": "农业",
+        "score": 3.0
+      },
+      {
+        "id": "M-CITY",
+        "name": "城市",
+        "score": 1.5
+      }
+    ]
+  },
+  "earned": 4.75,
+  "total": 10.0,
+  "rate": 0.475,
+  "grade": "待提升",
+  "coverage": 0.475,
+  "points": [
+    {
+      "point_id": "Q-AG-001-R1",
+      "dimension": "自然-气候",
+      "weight": 3.0,
+      "statement": "热量充足、降水丰沛，水热条件优越",
+      "credit": 0.75,
+      "status": "partial",
+      "evidence": [
+        {
+          "clause": "这里天气热，雨水多，适合咖啡生长",
+          "score": 0.78,
+          "terms": []
+        }
+      ],
+      "best_score": 0.78,
+      "score": 2.25,
+      "role": "condition"
+    },
+    {
+      "point_id": "Q-AG-001-R2",
+      "dimension": "自然-地形",
+      "weight": 2.0,
+      "statement": "山地丘陵为主，坡度适中，排水条件良好",
+      "credit": 0.75,
+      "status": "partial",
+      "evidence": [
+        {
+          "clause": "山多坡地，不积水",
+          "score": 0.78,
+          "terms": []
+        }
+      ],
+      "best_score": 0.78,
+      "score": 1.5,
+      "role": "condition"
+    },
+    {
+      "point_id": "Q-AG-001-R3",
+      "dimension": "自然-土壤",
+      "weight": 1.0,
+      "statement": "土壤呈酸性，适宜咖啡等经济作物生长",
+      "credit": 1.0,
+      "status": "hit",
+      "evidence": [
+        {
+          "clause": "红土呈酸性，适合种咖啡",
+          "score": 1.0,
+          "terms": []
+        }
+      ],
+      "best_score": 1.0,
+      "score": 1.0,
+      "role": "condition"
+    },
+    {
+      "point_id": "Q-AG-001-R4",
+      "dimension": "社科-市场",
+      "weight": 2.0,
+      "statement": "产品销往上海、北京等大城市，消费市场广阔",
+      "credit": 0.0,
+      "status": "miss",
+      "evidence": [],
+      "best_score": 0.0,
+      "score": 0.0,
+      "role": "condition"
+    },
+    {
+      "point_id": "Q-AG-001-R5",
+      "dimension": "社科-交通",
+      "weight": 2.0,
+      "statement": "建成冷链物流中心和初加工厂，交通与保鲜条件改善",
+      "credit": 0.0,
+      "status": "miss",
+      "evidence": [],
+      "best_score": 0.0,
+      "score": 0.0,
+      "role": "condition"
+    }
+  ],
+  "misreads": [],
+  "term_issues": [
+    {
+      "point_id": "Q-AG-001-R1",
+      "dimension": "自然-气候",
+      "clause": "这里天气热，雨水多，适合咖啡生长",
+      "expected_terms": [
+        "水热条件优越",
+        "雨热同期",
+        "热量充足"
+      ],
+      "suggestion": "“这里天气热，雨水多，适合咖啡生长”意思接近，但未使用“水热条件优越”等术语"
+    },
+    {
+      "point_id": "Q-AG-001-R2",
+      "dimension": "自然-地形",
+      "clause": "山多坡地，不积水",
+      "expected_terms": [
+        "排水良好",
+        "坡度适中",
+        "山地丘陵"
+      ],
+      "suggestion": "“山多坡地，不积水”意思接近，但未使用“排水良好”等术语"
+    }
+  ],
+  "logic_issues": [],
+  "next_actions": [
+    "补强「社科-市场」（本题 2 分）：产品销往上海、北京等大城市，消费市场广阔；按“条件→影响”链条展开",
+    "补强「社科-交通」（本题 2 分）：建成冷链物流中心和初加工厂，交通与保鲜条件改善；按“条件→影响”链条展开",
+    "术语升级：把口语表述改写为学科术语，每个采分点至少 1 个术语。"
+  ],
+  "created_at": "2026-12-07T20:24:27",
+  "mastery_updates": [
+    {
+      "dimension": "自然-气候",
+      "delta": 9.03,
+      "credit": 0.75,
+      "theta": 1052.2881572702404,
+      "attempts": 5,
+      "hits": 5,
+      "misses": 0,
+      "streak": 0,
+      "last_seen": "2026-12-07T20:24:27"
+    },
+    {
+      "dimension": "自然-地形",
+      "delta": 7.9,
+      "credit": 0.75,
+      "theta": 1044.5778446348688,
+      "attempts": 5,
+      "hits": 5,
+      "misses": 0,
+      "streak": 0,
+      "last_seen": "2026-12-07T20:24:27"
+    },
+    {
+      "dimension": "自然-土壤",
+      "delta": 13.28,
+      "credit": 1.0,
+      "theta": 1073.00566158348,
+      "attempts": 5,
+      "hits": 5,
+      "misses": 0,
+      "streak": 0,
+      "last_seen": "2026-12-07T20:24:27"
+    },
+    {
+      "dimension": "社科-市场",
+      "delta": -15.84,
+      "credit": 0.0,
+      "theta": 910.7710949715985,
+      "attempts": 5,
+      "hits": 0,
+      "misses": 5,
+      "streak": 5,
+      "last_seen": "2026-12-07T20:24:27"
+    },
+    {
+      "dimension": "社科-交通",
+      "delta": -15.84,
+      "credit": 0.0,
+      "theta": 910.7710949715985,
+      "attempts": 5,
+      "hits": 0,
+      "misses": 5,
+      "streak": 5,
+      "last_seen": "2026-12-07T20:24:27"
+    }
+  ]
+}

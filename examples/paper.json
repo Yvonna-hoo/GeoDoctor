@@ -1,0 +1,427 @@
+{
+  "id": "P-190cb3d2e3",
+  "student_id": "demo",
+  "created_at": "2026-12-07T20:24:11",
+  "strategy": "greedy-weighted-coverage",
+  "target": {
+    "questions": 6,
+    "minutes": 45
+  },
+  "items": [
+    {
+      "question_id": "Q-REGION-001",
+      "title": "珠三角服装企业向越南转移的原因与影响",
+      "module": [
+        "区域发展"
+      ],
+      "type": "原因分析",
+      "difficulty": 4,
+      "minutes": 9,
+      "score": 10.0,
+      "dimensions": [
+        {
+          "dimension": "社科-市场",
+          "weight": 0.716,
+          "mastery": 0.4347,
+          "status": "薄弱"
+        },
+        {
+          "dimension": "社科-政策",
+          "weight": 0.7085,
+          "mastery": 0.4497,
+          "status": "薄弱"
+        },
+        {
+          "dimension": "社科-土地地价",
+          "weight": 0.6328,
+          "mastery": 0.4678,
+          "status": "巩固"
+        },
+        {
+          "dimension": "社科-劳动力",
+          "weight": 0.6,
+          "mastery": null,
+          "status": "未测"
+        },
+        {
+          "dimension": "社科-产业基础",
+          "weight": 0.6,
+          "mastery": null,
+          "status": "未测"
+        },
+        {
+          "dimension": "社科-环境质量",
+          "weight": 0.6,
+          "mastery": null,
+          "status": "未测"
+        },
+        {
+          "dimension": "社科-经济水平",
+          "weight": 0.2246,
+          "mastery": 0.5509,
+          "status": "巩固"
+        }
+      ],
+      "reason": "覆盖待补维度：社科-市场（43%）；社科-政策（45%）；社科-土地地价（47%）"
+    },
+    {
+      "question_id": "Q-TOUR-001",
+      "title": "皖南古村落旅游可持续发展的措施",
+      "module": [
+        "旅游与服务"
+      ],
+      "type": "措施建议",
+      "difficulty": 3,
+      "minutes": 7,
+      "score": 8.0,
+      "dimensions": [
+        {
+          "dimension": "社科-政策",
+          "weight": 0.7085,
+          "mastery": 0.4497,
+          "status": "薄弱"
+        },
+        {
+          "dimension": "社科-资金",
+          "weight": 0.6,
+          "mastery": null,
+          "status": "未测"
+        },
+        {
+          "dimension": "社科-基础设施",
+          "weight": 0.6,
+          "mastery": null,
+          "status": "未测"
+        },
+        {
+          "dimension": "社科-文化历史",
+          "weight": 0.6,
+          "mastery": null,
+          "status": "未测"
+        },
+        {
+          "dimension": "社科-产业基础",
+          "weight": 0.6,
+          "mastery": null,
+          "status": "未测"
+        }
+      ],
+      "reason": "覆盖待补维度：社科-政策（45%）；社科-资金（未测）；社科-基础设施（未测）"
+    },
+    {
+      "question_id": "Q-ECO-001",
+      "title": "河西走廊绿洲土壤盐碱化的成因与治理",
+      "module": [
+        "资源与环境"
+      ],
+      "type": "措施建议",
+      "difficulty": 4,
+      "minutes": 8,
+      "score": 8.0,
+      "dimensions": [
+        {
+          "dimension": "社科-政策",
+          "weight": 0.7085,
+          "mastery": 0.4497,
+          "status": "薄弱"
+        },
+        {
+          "dimension": "社科-技术",
+          "weight": 0.6129,
+          "mastery": 0.5075,
+          "status": "巩固"
+        },
+        {
+          "dimension": "自然-土壤",
+          "weight": 0.447,
+          "mastery": 0.5393,
+          "status": "巩固"
+        },
+        {
+          "dimension": "自然-水文",
+          "weight": 0.3919,
+          "mastery": 0.5162,
+          "status": "巩固"
+        },
+        {
+          "dimension": "自然-气候",
+          "weight": 0.1994,
+          "mastery": 0.6013,
+          "status": "巩固"
+        }
+      ],
+      "reason": "覆盖待补维度：社科-政策（45%）；社科-技术（51%）；自然-土壤（54%）"
+    },
+    {
+      "question_id": "Q-CITY-001",
+      "title": "特大城市郊区卫星城建设的影响",
+      "module": [
+        "城市"
+      ],
+      "type": "影响评价",
+      "difficulty": 4,
+      "minutes": 9,
+      "score": 10.0,
+      "dimensions": [
+        {
+          "dimension": "社科-土地地价",
+          "weight": 0.6328,
+          "mastery": 0.4678,
+          "status": "巩固"
+        },
+        {
+          "dimension": "社科-交通",
+          "weight": 0.3307,
+          "mastery": 0.5383,
+          "status": "巩固"
+        },
+        {
+          "dimension": "社科-经济水平",
+          "weight": 0.2246,
+          "mastery": 0.5509,
+          "status": "巩固"
+        },
+        {
+          "dimension": "社科-区域联系",
+          "weight": 0.2056,
+          "mastery": 0.5888,
+          "status": "巩固"
+        }
+      ],
+      "reason": "覆盖待补维度：社科-土地地价（47%）；社科-交通（54%）；社科-经济水平（55%）"
+    },
+    {
+      "question_id": "Q-IND-001",
+      "title": "长江中游某市钢铁工业的区位条件",
+      "module": [
+        "工业"
+      ],
+      "type": "区位分析",
+      "difficulty": 3,
+      "minutes": 7,
+      "score": 8.0,
+      "dimensions": [
+        {
+          "dimension": "社科-市场",
+          "weight": 0.716,
+          "mastery": 0.4347,
+          "status": "薄弱"
+        },
+        {
+          "dimension": "社科-政策",
+          "weight": 0.7085,
+          "mastery": 0.4497,
+          "status": "薄弱"
+        },
+        {
+          "dimension": "社科-产业基础",
+          "weight": 0.6,
+          "mastery": null,
+          "status": "未测"
+        },
+        {
+          "dimension": "社科-劳动力",
+          "weight": 0.6,
+          "mastery": null,
+          "status": "未测"
+        },
+        {
+          "dimension": "自然-水文",
+          "weight": 0.3919,
+          "mastery": 0.5162,
+          "status": "巩固"
+        },
+        {
+          "dimension": "社科-交通",
+          "weight": 0.3307,
+          "mastery": 0.5383,
+          "status": "巩固"
+        }
+      ],
+      "reason": "覆盖待补维度：社科-市场（43%）；社科-政策（45%）；社科-产业基础（未测）"
+    },
+    {
+      "question_id": "Q-POP-001",
+      "title": "东北某县人口外流的原因",
+      "module": [
+        "人口"
+      ],
+      "type": "原因分析",
+      "difficulty": 3,
+      "minutes": 7,
+      "score": 8.0,
+      "dimensions": [
+        {
+          "dimension": "社科-政策",
+          "weight": 0.7085,
+          "mastery": 0.4497,
+          "status": "薄弱"
+        },
+        {
+          "dimension": "社科-产业基础",
+          "weight": 0.6,
+          "mastery": null,
+          "status": "未测"
+        },
+        {
+          "dimension": "社科-公共服务",
+          "weight": 0.6,
+          "mastery": null,
+          "status": "未测"
+        },
+        {
+          "dimension": "社科-交通",
+          "weight": 0.3307,
+          "mastery": 0.5383,
+          "status": "巩固"
+        },
+        {
+          "dimension": "社科-经济水平",
+          "weight": 0.2246,
+          "mastery": 0.5509,
+          "status": "巩固"
+        },
+        {
+          "dimension": "自然-气候",
+          "weight": 0.1994,
+          "mastery": 0.6013,
+          "status": "巩固"
+        }
+      ],
+      "reason": "覆盖待补维度：社科-政策（45%）；社科-产业基础（未测）；社科-公共服务（未测）"
+    }
+  ],
+  "weights": {
+    "自然-气候": {
+      "weight": 0.1994,
+      "mastery": 0.6013,
+      "attempts": 3,
+      "reason": "掌握度60%，遗漏率0%"
+    },
+    "自然-地形": {
+      "weight": 0.2148,
+      "mastery": 0.5703,
+      "attempts": 2,
+      "reason": "掌握度57%，遗漏率0%"
+    },
+    "自然-土壤": {
+      "weight": 0.447,
+      "mastery": 0.5393,
+      "attempts": 2,
+      "reason": "掌握度54%，遗漏率50%"
+    },
+    "社科-市场": {
+      "weight": 0.716,
+      "mastery": 0.4347,
+      "attempts": 2,
+      "reason": "掌握度43%，遗漏率100%"
+    },
+    "社科-交通": {
+      "weight": 0.3307,
+      "mastery": 0.5383,
+      "attempts": 3,
+      "reason": "掌握度54%，遗漏率33%"
+    },
+    "社科-区域联系": {
+      "weight": 0.2056,
+      "mastery": 0.5888,
+      "attempts": 2,
+      "reason": "掌握度59%，遗漏率0%"
+    },
+    "社科-经济水平": {
+      "weight": 0.2246,
+      "mastery": 0.5509,
+      "attempts": 1,
+      "reason": "掌握度55%，遗漏率0%"
+    },
+    "社科-土地地价": {
+      "weight": 0.6328,
+      "mastery": 0.4678,
+      "attempts": 1,
+      "reason": "掌握度47%，遗漏率100%"
+    },
+    "自然-水文": {
+      "weight": 0.3919,
+      "mastery": 0.5162,
+      "attempts": 2,
+      "reason": "掌握度52%，遗漏率50%"
+    },
+    "社科-技术": {
+      "weight": 0.6129,
+      "mastery": 0.5075,
+      "attempts": 1,
+      "reason": "掌握度51%，遗漏率100%"
+    },
+    "社科-政策": {
+      "weight": 0.7085,
+      "mastery": 0.4497,
+      "attempts": 2,
+      "reason": "掌握度45%，遗漏率100%"
+    },
+    "社科-产业基础": {
+      "weight": 0.6,
+      "mastery": null,
+      "attempts": 0,
+      "reason": "未测维度（探索性覆盖）"
+    },
+    "社科-劳动力": {
+      "weight": 0.6,
+      "mastery": null,
+      "attempts": 0,
+      "reason": "未测维度（探索性覆盖）"
+    },
+    "社科-公共服务": {
+      "weight": 0.6,
+      "mastery": null,
+      "attempts": 0,
+      "reason": "未测维度（探索性覆盖）"
+    },
+    "社科-环境质量": {
+      "weight": 0.6,
+      "mastery": null,
+      "attempts": 0,
+      "reason": "未测维度（探索性覆盖）"
+    },
+    "社科-资金": {
+      "weight": 0.6,
+      "mastery": null,
+      "attempts": 0,
+      "reason": "未测维度（探索性覆盖）"
+    },
+    "社科-基础设施": {
+      "weight": 0.6,
+      "mastery": null,
+      "attempts": 0,
+      "reason": "未测维度（探索性覆盖）"
+    },
+    "社科-文化历史": {
+      "weight": 0.6,
+      "mastery": null,
+      "attempts": 0,
+      "reason": "未测维度（探索性覆盖）"
+    },
+    "自然-地质": {
+      "weight": 0.2246,
+      "mastery": 0.5509,
+      "attempts": 1,
+      "reason": "掌握度55%，遗漏率0%"
+    }
+  },
+  "summary": {
+    "questions": 6,
+    "total_score": 52.0,
+    "total_minutes": 47,
+    "dimensions_covered": 17,
+    "weak_dimensions": 18,
+    "weak_covered": 16,
+    "weak_coverage_rate": 0.889,
+    "modules": [
+      "M-CITY",
+      "M-ECO",
+      "M-IND",
+      "M-POP",
+      "M-REGION",
+      "M-TOUR"
+    ]
+  }
+}

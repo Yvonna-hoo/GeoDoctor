@@ -1,0 +1,677 @@
+{
+  "categories": [
+    {
+      "name": "要素模块"
+    },
+    {
+      "name": "自然维度"
+    },
+    {
+      "name": "社科维度"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "M-AGRI",
+      "name": "农业",
+      "category": 0,
+      "value": 0.514,
+      "symbolSize": 34
+    },
+    {
+      "id": "自然-气候",
+      "name": "自然-气候",
+      "category": 1,
+      "value": 0.6013,
+      "symbolSize": 18.4182,
+      "attempts": 3
+    },
+    {
+      "id": "自然-地形",
+      "name": "自然-地形",
+      "category": 1,
+      "value": 0.5703,
+      "symbolSize": 17.9842,
+      "attempts": 2
+    },
+    {
+      "id": "自然-土壤",
+      "name": "自然-土壤",
+      "category": 1,
+      "value": 0.5393,
+      "symbolSize": 17.5502,
+      "attempts": 2
+    },
+    {
+      "id": "自然-水文",
+      "name": "自然-水文",
+      "category": 1,
+      "value": 0.5162,
+      "symbolSize": 17.2268,
+      "attempts": 2
+    },
+    {
+      "id": "社科-市场",
+      "name": "社科-市场",
+      "category": 2,
+      "value": 0.4347,
+      "symbolSize": 16.0858,
+      "attempts": 2
+    },
+    {
+      "id": "社科-交通",
+      "name": "社科-交通",
+      "category": 2,
+      "value": 0.5383,
+      "symbolSize": 17.5362,
+      "attempts": 3
+    },
+    {
+      "id": "社科-政策",
+      "name": "社科-政策",
+      "category": 2,
+      "value": 0.4497,
+      "symbolSize": 16.2958,
+      "attempts": 2
+    },
+    {
+      "id": "社科-技术",
+      "name": "社科-技术",
+      "category": 2,
+      "value": 0.5075,
+      "symbolSize": 17.105,
+      "attempts": 1
+    },
+    {
+      "id": "社科-土地地价",
+      "name": "社科-土地地价",
+      "category": 2,
+      "value": 0.4678,
+      "symbolSize": 16.5492,
+      "attempts": 1
+    },
+    {
+      "id": "M-IND",
+      "name": "工业",
+      "category": 0,
+      "value": 0.486,
+      "symbolSize": 34
+    },
+    {
+      "id": "自然-水文",
+      "name": "自然-水文",
+      "category": 1,
+      "value": 0.5162,
+      "symbolSize": 17.2268,
+      "attempts": 2
+    },
+    {
+      "id": "社科-市场",
+      "name": "社科-市场",
+      "category": 2,
+      "value": 0.4347,
+      "symbolSize": 16.0858,
+      "attempts": 2
+    },
+    {
+      "id": "社科-交通",
+      "name": "社科-交通",
+      "category": 2,
+      "value": 0.5383,
+      "symbolSize": 17.5362,
+      "attempts": 3
+    },
+    {
+      "id": "社科-政策",
+      "name": "社科-政策",
+      "category": 2,
+      "value": 0.4497,
+      "symbolSize": 16.2958,
+      "attempts": 2
+    },
+    {
+      "id": "社科-技术",
+      "name": "社科-技术",
+      "category": 2,
+      "value": 0.5075,
+      "symbolSize": 17.105,
+      "attempts": 1
+    },
+    {
+      "id": "社科-土地地价",
+      "name": "社科-土地地价",
+      "category": 2,
+      "value": 0.4678,
+      "symbolSize": 16.5492,
+      "attempts": 1
+    },
+    {
+      "id": "M-CITY",
+      "name": "城市",
+      "category": 0,
+      "value": 0.496,
+      "symbolSize": 34
+    },
+    {
+      "id": "自然-地形",
+      "name": "自然-地形",
+      "category": 1,
+      "value": 0.5703,
+      "symbolSize": 17.9842,
+      "attempts": 2
+    },
+    {
+      "id": "自然-水文",
+      "name": "自然-水文",
+      "category": 1,
+      "value": 0.5162,
+      "symbolSize": 17.2268,
+      "attempts": 2
+    },
+    {
+      "id": "社科-市场",
+      "name": "社科-市场",
+      "category": 2,
+      "value": 0.4347,
+      "symbolSize": 16.0858,
+      "attempts": 2
+    },
+    {
+      "id": "社科-交通",
+      "name": "社科-交通",
+      "category": 2,
+      "value": 0.5383,
+      "symbolSize": 17.5362,
+      "attempts": 3
+    },
+    {
+      "id": "社科-政策",
+      "name": "社科-政策",
+      "category": 2,
+      "value": 0.4497,
+      "symbolSize": 16.2958,
+      "attempts": 2
+    },
+    {
+      "id": "社科-土地地价",
+      "name": "社科-土地地价",
+      "category": 2,
+      "value": 0.4678,
+      "symbolSize": 16.5492,
+      "attempts": 1
+    },
+    {
+      "id": "M-POP",
+      "name": "人口",
+      "category": 0,
+      "value": 0.515,
+      "symbolSize": 34
+    },
+    {
+      "id": "自然-气候",
+      "name": "自然-气候",
+      "category": 1,
+      "value": 0.6013,
+      "symbolSize": 18.4182,
+      "attempts": 3
+    },
+    {
+      "id": "社科-市场",
+      "name": "社科-市场",
+      "category": 2,
+      "value": 0.4347,
+      "symbolSize": 16.0858,
+      "attempts": 2
+    },
+    {
+      "id": "社科-交通",
+      "name": "社科-交通",
+      "category": 2,
+      "value": 0.5383,
+      "symbolSize": 17.5362,
+      "attempts": 3
+    },
+    {
+      "id": "社科-政策",
+      "name": "社科-政策",
+      "category": 2,
+      "value": 0.4497,
+      "symbolSize": 16.2958,
+      "attempts": 2
+    },
+    {
+      "id": "社科-经济水平",
+      "name": "社科-经济水平",
+      "category": 2,
+      "value": 0.5509,
+      "symbolSize": 17.7126,
+      "attempts": 1
+    },
+    {
+      "id": "M-TRANS",
+      "name": "交通",
+      "category": 0,
+      "value": 0.53,
+      "symbolSize": 34
+    },
+    {
+      "id": "自然-气候",
+      "name": "自然-气候",
+      "category": 1,
+      "value": 0.6013,
+      "symbolSize": 18.4182,
+      "attempts": 3
+    },
+    {
+      "id": "自然-地形",
+      "name": "自然-地形",
+      "category": 1,
+      "value": 0.5703,
+      "symbolSize": 17.9842,
+      "attempts": 2
+    },
+    {
+      "id": "自然-地质",
+      "name": "自然-地质",
+      "category": 1,
+      "value": 0.5509,
+      "symbolSize": 17.7126,
+      "attempts": 1
+    },
+    {
+      "id": "自然-水文",
+      "name": "自然-水文",
+      "category": 1,
+      "value": 0.5162,
+      "symbolSize": 17.2268,
+      "attempts": 2
+    },
+    {
+      "id": "社科-市场",
+      "name": "社科-市场",
+      "category": 2,
+      "value": 0.4347,
+      "symbolSize": 16.0858,
+      "attempts": 2
+    },
+    {
+      "id": "社科-政策",
+      "name": "社科-政策",
+      "category": 2,
+      "value": 0.4497,
+      "symbolSize": 16.2958,
+      "attempts": 2
+    },
+    {
+      "id": "社科-技术",
+      "name": "社科-技术",
+      "category": 2,
+      "value": 0.5075,
+      "symbolSize": 17.105,
+      "attempts": 1
+    },
+    {
+      "id": "社科-区域联系",
+      "name": "社科-区域联系",
+      "category": 2,
+      "value": 0.5888,
+      "symbolSize": 18.2432,
+      "attempts": 2
+    },
+    {
+      "id": "社科-经济水平",
+      "name": "社科-经济水平",
+      "category": 2,
+      "value": 0.5509,
+      "symbolSize": 17.7126,
+      "attempts": 1
+    },
+    {
+      "id": "M-TOUR",
+      "name": "旅游与服务",
+      "category": 0,
+      "value": 0.506,
+      "symbolSize": 34
+    },
+    {
+      "id": "自然-气候",
+      "name": "自然-气候",
+      "category": 1,
+      "value": 0.6013,
+      "symbolSize": 18.4182,
+      "attempts": 3
+    },
+    {
+      "id": "社科-市场",
+      "name": "社科-市场",
+      "category": 2,
+      "value": 0.4347,
+      "symbolSize": 16.0858,
+      "attempts": 2
+    },
+    {
+      "id": "社科-交通",
+      "name": "社科-交通",
+      "category": 2,
+      "value": 0.5383,
+      "symbolSize": 17.5362,
+      "attempts": 3
+    },
+    {
+      "id": "社科-政策",
+      "name": "社科-政策",
+      "category": 2,
+      "value": 0.4497,
+      "symbolSize": 16.2958,
+      "attempts": 2
+    },
+    {
+      "id": "M-REGION",
+      "name": "区域发展",
+      "category": 0,
+      "value": 0.504,
+      "symbolSize": 34
+    },
+    {
+      "id": "社科-市场",
+      "name": "社科-市场",
+      "category": 2,
+      "value": 0.4347,
+      "symbolSize": 16.0858,
+      "attempts": 2
+    },
+    {
+      "id": "社科-交通",
+      "name": "社科-交通",
+      "category": 2,
+      "value": 0.5383,
+      "symbolSize": 17.5362,
+      "attempts": 3
+    },
+    {
+      "id": "社科-政策",
+      "name": "社科-政策",
+      "category": 2,
+      "value": 0.4497,
+      "symbolSize": 16.2958,
+      "attempts": 2
+    },
+    {
+      "id": "社科-技术",
+      "name": "社科-技术",
+      "category": 2,
+      "value": 0.5075,
+      "symbolSize": 17.105,
+      "attempts": 1
+    },
+    {
+      "id": "社科-区域联系",
+      "name": "社科-区域联系",
+      "category": 2,
+      "value": 0.5888,
+      "symbolSize": 18.2432,
+      "attempts": 2
+    },
+    {
+      "id": "M-ECO",
+      "name": "资源与环境",
+      "category": 0,
+      "value": 0.531,
+      "symbolSize": 34
+    },
+    {
+      "id": "自然-气候",
+      "name": "自然-气候",
+      "category": 1,
+      "value": 0.6013,
+      "symbolSize": 18.4182,
+      "attempts": 3
+    },
+    {
+      "id": "自然-地形",
+      "name": "自然-地形",
+      "category": 1,
+      "value": 0.5703,
+      "symbolSize": 17.9842,
+      "attempts": 2
+    },
+    {
+      "id": "自然-土壤",
+      "name": "自然-土壤",
+      "category": 1,
+      "value": 0.5393,
+      "symbolSize": 17.5502,
+      "attempts": 2
+    },
+    {
+      "id": "自然-水文",
+      "name": "自然-水文",
+      "category": 1,
+      "value": 0.5162,
+      "symbolSize": 17.2268,
+      "attempts": 2
+    },
+    {
+      "id": "社科-政策",
+      "name": "社科-政策",
+      "category": 2,
+      "value": 0.4497,
+      "symbolSize": 16.2958,
+      "attempts": 2
+    },
+    {
+      "id": "社科-技术",
+      "name": "社科-技术",
+      "category": 2,
+      "value": 0.5075,
+      "symbolSize": 17.105,
+      "attempts": 1
+    }
+  ],
+  "links": [
+    {
+      "source": "M-AGRI",
+      "target": "自然-气候"
+    },
+    {
+      "source": "M-AGRI",
+      "target": "自然-地形"
+    },
+    {
+      "source": "M-AGRI",
+      "target": "自然-土壤"
+    },
+    {
+      "source": "M-AGRI",
+      "target": "自然-水文"
+    },
+    {
+      "source": "M-AGRI",
+      "target": "社科-市场"
+    },
+    {
+      "source": "M-AGRI",
+      "target": "社科-交通"
+    },
+    {
+      "source": "M-AGRI",
+      "target": "社科-政策"
+    },
+    {
+      "source": "M-AGRI",
+      "target": "社科-技术"
+    },
+    {
+      "source": "M-AGRI",
+      "target": "社科-土地地价"
+    },
+    {
+      "source": "M-IND",
+      "target": "自然-水文"
+    },
+    {
+      "source": "M-IND",
+      "target": "社科-市场"
+    },
+    {
+      "source": "M-IND",
+      "target": "社科-交通"
+    },
+    {
+      "source": "M-IND",
+      "target": "社科-政策"
+    },
+    {
+      "source": "M-IND",
+      "target": "社科-技术"
+    },
+    {
+      "source": "M-IND",
+      "target": "社科-土地地价"
+    },
+    {
+      "source": "M-CITY",
+      "target": "自然-地形"
+    },
+    {
+      "source": "M-CITY",
+      "target": "自然-水文"
+    },
+    {
+      "source": "M-CITY",
+      "target": "社科-市场"
+    },
+    {
+      "source": "M-CITY",
+      "target": "社科-交通"
+    },
+    {
+      "source": "M-CITY",
+      "target": "社科-政策"
+    },
+    {
+      "source": "M-CITY",
+      "target": "社科-土地地价"
+    },
+    {
+      "source": "M-POP",
+      "target": "自然-气候"
+    },
+    {
+      "source": "M-POP",
+      "target": "社科-市场"
+    },
+    {
+      "source": "M-POP",
+      "target": "社科-交通"
+    },
+    {
+      "source": "M-POP",
+      "target": "社科-政策"
+    },
+    {
+      "source": "M-POP",
+      "target": "社科-经济水平"
+    },
+    {
+      "source": "M-TRANS",
+      "target": "自然-气候"
+    },
+    {
+      "source": "M-TRANS",
+      "target": "自然-地形"
+    },
+    {
+      "source": "M-TRANS",
+      "target": "自然-地质"
+    },
+    {
+      "source": "M-TRANS",
+      "target": "自然-水文"
+    },
+    {
+      "source": "M-TRANS",
+      "target": "社科-市场"
+    },
+    {
+      "source": "M-TRANS",
+      "target": "社科-政策"
+    },
+    {
+      "source": "M-TRANS",
+      "target": "社科-技术"
+    },
+    {
+      "source": "M-TRANS",
+      "target": "社科-区域联系"
+    },
+    {
+      "source": "M-TRANS",
+      "target": "社科-经济水平"
+    },
+    {
+      "source": "M-TOUR",
+      "target": "自然-气候"
+    },
+    {
+      "source": "M-TOUR",
+      "target": "社科-市场"
+    },
+    {
+      "source": "M-TOUR",
+      "target": "社科-交通"
+    },
+    {
+      "source": "M-TOUR",
+      "target": "社科-政策"
+    },
+    {
+      "source": "M-REGION",
+      "target": "社科-市场"
+    },
+    {
+      "source": "M-REGION",
+      "target": "社科-交通"
+    },
+    {
+      "source": "M-REGION",
+      "target": "社科-政策"
+    },
+    {
+      "source": "M-REGION",
+      "target": "社科-技术"
+    },
+    {
+      "source": "M-REGION",
+      "target": "社科-区域联系"
+    },
+    {
+      "source": "M-ECO",
+      "target": "自然-气候"
+    },
+    {
+      "source": "M-ECO",
+      "target": "自然-地形"
+    },
+    {
+      "source": "M-ECO",
+      "target": "自然-土壤"
+    },
+    {
+      "source": "M-ECO",
+      "target": "自然-水文"
+    },
+    {
+      "source": "M-ECO",
+      "target": "社科-政策"
+    },
+    {
+      "source": "M-ECO",
+      "target": "社科-技术"
+    }
+  ],
+  "legend": {
+    "薄弱": 0.45,
+    "待巩固": 0.7
+  }
+}

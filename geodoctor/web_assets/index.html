@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>GeoDoctor · 人文地理智能体</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="side-head">
+        <a class="side-brand" href="#" data-view="home">
+          <span class="seal small">G</span>
+          <span>GeoDoctor</span>
+        </a>
+      </div>
+      <button class="new-chat" type="button" data-view="home">＋ 新建</button>
+
+      <nav class="side-nav">
+        <button type="button" data-group="home" class="active"><span class="ni">⌂</span>首页</button>
+        <button type="button" data-group="diagnose"><span class="ni">◎</span>诊断</button>
+        <button type="button" data-group="bank"><span class="ni">▦</span>题库</button>
+        <button type="button" data-group="mine"><span class="ni">◔</span>我的</button>
+      </nav>
+
+      <div class="side-recent">
+        <div class="side-label">最近诊断</div>
+        <div id="recentList" class="recent-list">
+          <p class="side-empty">还没有记录</p>
+        </div>
+      </div>
+
+      <div class="side-foot">
+        <button id="modelBtn" class="model-btn" type="button">
+          <i class="dot"></i>
+          <span id="modelLabel">规则模式</span>
+          <em>设置</em>
+        </button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <div id="subnav" class="subnav hidden"></div>
+
+      <section id="view-home" class="view">
+        <div class="home-head">
+          <p class="home-kicker">GEO DOCTOR · 人文地理</p>
+          <h1>今天想让 GeoDoctor 看什么？</h1>
+          <p class="home-sub">贴一道题和你的作答，或者从题库挑一道练；诊断完还能就这道题继续问。</p>
+        </div>
+
+        <form class="composer" id="homeForm">
+          <textarea id="homeInput" rows="3" placeholder="粘贴题目和你的作答，或直接说：帮我找两道农业区位题"></textarea>
+          <div class="composer-bar">
+            <div class="composer-left">
+              <label class="attach">＋ 上传<input type="file" id="fileInput" accept=".txt,.md,.json,image/*" hidden></label>
+              <span class="composer-hint">支持 txt / md；图片识别需多模态模型</span>            </div>
+            <button class="send" type="submit">发送 <span>↑</span></button>
+          </div>
+        </form>
+
+        <div class="quick-grid">
+          <button class="quick-card" type="button" data-view="paperdiagnose">
+            <span class="qc-ico">▣</span>
+            <strong>诊断我的试卷</strong>
+            <small>上传/拍摄，或贴题目 + 作答；题库外可让 AI 拆细则</small>
+          </button>
+          <button class="quick-card" type="button" data-view="diagnose">
+            <span class="qc-ico">◎</span>
+            <strong>从题库练一道</strong>
+            <small>95 道真题，可按省份、题型、关键词挑</small>
+          </button>
+          <button class="quick-card" type="button" data-view="paper">
+            <span class="qc-ico">▤</span>
+            <strong>组一份诊断卷</strong>
+            <small>按薄弱维度优先，带逐题理由</small>
+          </button>
+          <button class="quick-card" type="button" data-view="case">
+            <span class="qc-ico">✦</span>
+            <strong>案例生题</strong>
+            <small>给一条新闻或案例，AI 按采分维度命一道题</small>
+          </button>
+        </div>
+      </section>
+
+      <section id="view-case" class="view hidden">
+        <div class="view-head">
+          <button class="back" type="button" data-view="home">←</button>
+          <div>
+            <h2>案例生题</h2>
+            <p>输入一条真实案例，AI 按已登记的采分维度命题；生成的是「候选题」，校验通过才会显示，核对后可自行采用。</p>
+          </div>
+        </div>
+        <div class="tool">
+          <label class="field">
+            <span>案例 / 新闻 / 现象</span>
+            <textarea id="caseInput" rows="6" placeholder="例如：2026年夏季，上海遭遇连续强降雨，中心城区多处道路积水……硬化路面比例超过80%，水务部门推进海绵城市改造，铺设透水铺装、增设雨水花园。"></textarea>
+          </label>
+          <div class="field-row">
+            <label class="field"><span>总分</span><input id="caseTotal" type="number" value="10" min="6" max="20"></label>
+            <label class="field"><span>参考案例</span><button id="caseSample" class="text-btn" type="button">填入示例</button></label>
+          </div>
+          <p class="composer-hint">生成为「候选题」：不通过校验（维度未登记、缺术语、与题库重复）会被拒绝，不会混进题库。</p>
+          <button id="caseRun" class="primary-btn" type="button">生成候选题</button>
+        </div>
+        <div id="caseResult" class="tool-result"></div>
+      </section>
+
+      <section id="view-paperdiagnose" class="view hidden">
+        <div class="view-head">
+          <button class="back" type="button" data-view="home">←</button>
+          <div>
+            <h2>识题</h2>
+            <p>拍一张卷子、或粘一段题干：先看这道题考什么（采分维度），再从题库里挑同维度的真题练。</p>
+          </div>
+        </div>
+        <div class="tool">
+          <label class="field">
+            <span>题干片段</span>
+            <textarea id="pdQuestion" rows="3" placeholder="把题干粘进来，或拍照后自动填入。平时考试的题也行——不需要题库里有它。"></textarea>
+          </label>
+          <div class="pd-media" id="pdDrop">
+            <button id="pdPick" class="ghost-btn" type="button">＋ 上传图片</button>
+            <input id="pdFile" type="file" accept="image/*,.jpg,.jpeg,.png,.webp" hidden>
+            <button id="pdCamera" class="ghost-btn" type="button">拍摄</button>
+            <span class="composer-hint" id="pdHint">识别错几个字没关系，AI 看的是考点，不是逐字比对。</span>
+          </div>
+          <div id="pdPreview" class="pd-preview hidden">
+            <img id="pdImage" alt="试卷预览">
+            <button id="pdClearImage" class="text-btn" type="button">移除图片</button>
+          </div>
+          <button id="pdRun" class="primary-btn" type="button">识别考点并推荐真题</button>
+        </div>
+        <div id="pdResult" class="tool-result"></div>
+
+        <details class="reveal" id="pdFallback" style="max-width:900px">
+          <summary>想直接诊断这道题？粘贴整道题，让 AI 拆小问后逐问判分（较慢，约 1–2 分钟）</summary>
+          <div class="tool" style="margin-top:10px">
+            <label class="field">
+              <span>整道题原文（材料 + 所有小问）</span>
+              <textarea id="pdFullQuestion" rows="5" placeholder="把整道大题粘进来，含（1）（2）（3）各小问"></textarea>
+            </label>
+            <label class="field">
+              <span>你的作答（按（1）（2）（3）分段写）</span>
+              <textarea id="pdAnswer" rows="6" placeholder="（1）…&#10;（2）…&#10;（3）…"></textarea>
+            </label>
+            <button id="pdDiag" class="primary-btn" type="button">AI 拆小问并诊断</button>
+            <div id="pdDiagResult" class="tool-result"></div>
+          </div>
+        </details>
+      </section>
+
+      <section id="view-diagnose" class="view hidden">
+        <div class="view-head">
+          <button class="back" type="button" data-view="home">←</button>
+          <div>
+            <h2>诊断作答</h2>
+            <p>选一道题，先写你的答案；诊断前不显示参考答案。</p>
+          </div>
+        </div>
+
+        <div class="workbench">
+          <div class="workbench-top">
+            <div class="picker">
+              <label for="questionSelect">题目</label>
+              <select id="questionSelect"></select>
+            </div>
+            <button id="sampleBtn" class="link-btn" type="button">填入示例作答</button>
+          </div>
+          <div class="question-meta" id="qmeta"></div>
+          <div class="material" id="material"></div>
+          <div class="prompt" id="prompt"></div>
+          <div id="choiceOptions" class="choice-options hidden"></div>
+
+          <div class="answer-area" id="answerArea">
+            <div class="answer-head">
+              <label for="answer">你的作答</label>
+              <span id="charCount" class="char-count">0 字</span>
+            </div>
+            <textarea id="answer" rows="8" placeholder="把你的答案贴在这里。建议分点写，GeoDoctor 会逐条对位采分维度。"></textarea>
+            <div class="answer-actions">
+              <button id="diagnoseBtn" class="primary-btn" type="button">开始诊断 <span class="arrow">→</span></button>
+              <button id="clearBtn" class="text-btn" type="button">清空</button>
+              <span class="privacy">作答只保存在本地，诊断前不展示参考答案。</span>
+            </div>
+          </div>
+        </div>
+
+        <section id="report" class="report hidden" aria-live="polite"></section>
+
+        <div id="reportActions" class="report-actions hidden">
+          <button id="printReport" class="primary-btn" type="button">打印 / 存为 PDF</button>
+          <button id="copyReport" class="ghost-btn" type="button">复制要点</button>
+          <span class="composer-hint">打印时选「另存为 PDF」即可发微信</span>
+        </div>
+
+        <section id="followup" class="followup hidden">
+          <div class="followup-head">
+            <b>就这道题继续问</b>
+            <span class="composer-hint">对话会存进历史记录，方便回看自己当时的想法</span>
+          </div>
+          <div id="followupLog" class="followup-log"></div>
+          <form id="followupForm" class="followup-form" autocomplete="off">
+            <input id="followupInput" type="text" placeholder="比如：第 2 点我也写了，为什么没得分？">
+            <button type="submit" class="primary-btn">发送</button>
+          </form>
+        </section>
+
+        <section id="tabs" class="tabs hidden">
+          <div class="tabbar" role="tablist">
+            <button type="button" data-tab="similar" role="tab">本题同类题</button>
+            <button type="button" data-tab="variants" role="tab">同维度变式</button>
+            <button type="button" data-tab="paper" role="tab">按学情组卷</button>
+            <button type="button" data-tab="mastery" role="tab">学情</button>
+          </div>
+          <div id="tabPanel" class="tab-panel"></div>
+        </section>
+      </section>
+
+      <section id="view-similar" class="view hidden">
+        <div class="view-head">
+          <button class="back" type="button" data-view="home">←</button>
+          <div>
+            <h2>找同类题</h2>
+            <p>按“设问类型 + 共享采分维度 + 模块”排序，并解释为什么像。</p>
+          </div>
+        </div>
+        <div class="tool">
+          <label class="field">
+            <span>从题库选一道题</span>
+            <select id="similarSelect"></select>
+          </label>
+          <div class="or">或者，贴一道题</div>
+          <textarea id="similarText" rows="4" placeholder="粘贴题干或描述，例如：某地发展咖啡种植的区位优势，产品销往大城市"></textarea>
+          <button id="similarRun" class="primary-btn" type="button">检索同类题</button>
+        </div>
+        <div id="similarResult" class="tool-result"></div>
+      </section>
+
+      <section id="view-paper" class="view hidden">
+        <div class="view-head">
+          <button class="back" type="button" data-view="home">←</button>
+          <div>
+            <h2>组诊断卷</h2>
+            <p>按薄弱采分维度做加权覆盖，优先推高频遗漏维度。</p>
+          </div>
+        </div>
+        <div class="tool">
+          <div class="field-row">
+            <label class="field"><span>题量</span><input id="paperCount" type="number" value="6" min="1" max="10"></label>
+            <label class="field"><span>预计时长（分钟）</span><input id="paperMinutes" type="number" value="45" min="10" max="120"></label>
+          </div>
+          <div class="field-row">
+            <label class="field"><span>省份</span><select id="paperRegion"><option value="">全部</option></select></label>
+            <label class="field"><span>题型</span>
+              <select id="paperKind">
+                <option value="">全部</option>
+                <option value="constructed">综合题</option>
+                <option value="choice">选择题</option>
+              </select>
+            </label>
+            <label class="field"><span>来源</span>
+              <select id="paperOrigin">
+                <option value="exam">仅真题</option>
+                <option value="generated">仅案例生题</option>
+                <option value="all">全部</option>
+              </select>
+            </label>
+          </div>
+          <button id="paperRun" class="primary-btn" type="button">生成诊断卷</button>
+        </div>
+        <div id="paperResult" class="tool-result"></div>
+      </section>
+
+      <section id="view-mastery" class="view hidden">
+        <div class="view-head">
+          <button class="back" type="button" data-view="home">←</button>
+          <div>
+            <h2>我的学情</h2>
+            <p>细粒度采分维度的掌握度，含遗忘衰减。</p>
+          </div>
+        </div>
+        <div class="tool">
+          <label class="field"><span>学生 ID</span><input id="masteryStudent" value="web-demo" autocomplete="off"></label>
+          <button id="masteryRun" class="primary-btn" type="button">查看学情</button>
+        </div>
+        <div id="masteryResult" class="tool-result"></div>
+      </section>
+
+      <section id="view-wrongbook" class="view hidden">
+        <div class="view-head">
+          <button class="back" type="button" data-view="home">←</button>
+          <div>
+            <h2>错题本</h2>
+            <p>把你历次没拿满的采分点按维度归拢，看清"总是丢在哪一类"。</p>
+          </div>
+        </div>
+        <div class="tool">
+          <label class="field"><span>学生 ID</span><input id="wrongStudent" value="web-demo" autocomplete="off"></label>
+          <button id="wrongRun" class="primary-btn" type="button">查看错题本</button>
+        </div>
+        <div id="wrongResult" class="tool-result"></div>
+      </section>
+
+      <section id="view-history" class="view hidden">
+        <div class="view-head">
+          <button class="back" type="button" data-view="home">←</button>
+          <div>
+            <h2>记录</h2>
+            <p>按题型、模块、薄弱维度回看每一次诊断。</p>
+          </div>
+        </div>
+        <div class="tool">
+          <div class="field-row">
+            <label class="field"><span>学生 ID</span><input id="historyStudent" value="web-demo" autocomplete="off"></label>
+            <label class="field"><span>题型</span>
+              <select id="historyKind">
+                <option value="">全部</option>
+                <option value="constructed">综合题</option>
+                <option value="choice">选择题</option>
+              </select>
+            </label>
+          </div>
+          <button id="historyRun" class="primary-btn" type="button">刷新记录</button>
+        </div>
+        <div id="historyResult" class="tool-result"></div>
+      </section>
+
+      <section id="view-bank" class="view hidden">
+        <div class="view-head">
+          <button class="back" type="button" data-view="home">←</button>
+          <div>
+            <h2>题库</h2>
+            <p id="bankSummary">按省份、题型和关键词筛题，选一道直接进入诊断。</p>
+          </div>
+        </div>
+        <div class="filter-bar">
+          <label class="filter-item"><span>来源</span>
+            <select id="bankOrigin">
+              <option value="">全部</option>
+              <option value="exam">真题</option>
+              <option value="generated">案例生题</option>
+            </select>
+          </label>
+          <label class="filter-item"><span>省份</span><select id="bankRegion"><option value="">全部</option></select></label>
+          <label class="filter-item"><span>题型</span>
+            <select id="bankKind">
+              <option value="">全部</option>
+              <option value="constructed">综合题</option>
+              <option value="choice">选择题</option>
+            </select>
+          </label>
+          <label class="filter-item grow"><span>关键词</span><input id="bankSearch" type="search" placeholder="如：区位、人口、高铁"></label>
+          <button id="bankReset" class="text-btn" type="button">重置</button>
+        </div>
+        <div id="bankList" class="bank-list"></div>
+      </section>
+    </main>
+  </div>
+
+  <div id="settingsModal" class="modal hidden" role="dialog" aria-modal="true" aria-label="模型连接设置">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3>模型连接</h3>
+        <button id="closeSettings" class="icon-btn" type="button">×</button>
+      </div>
+      <p class="modal-note">Key 只在当前服务进程内使用，不写入仓库。组委会发放的 Token 请填平台网关；只有 DeepSeek 官方 Key 才用 api.deepseek.com。</p>
+      <label class="field"><span>Base URL</span><input id="cfgBase" placeholder="https://api.deepseek.com/v1"></label>
+      <label class="field"><span>模型名</span><input id="cfgModel" placeholder="deepseek-chat"></label>
+      <label class="field"><span>API Key</span><input id="cfgKey" type="password" placeholder="sk-..."></label>
+      <div class="modal-actions">
+        <button id="presetDeepSeek" class="ghost-btn" type="button">DeepSeek 预设</button>
+        <button id="saveConfig" class="primary-btn" type="button">保存并测试</button>
+      </div>
+      <p id="cfgStatus" class="modal-note"></p>
+    </div>
+  </div>
+
+  <div id="cameraModal" class="modal hidden" role="dialog" aria-modal="true" aria-label="拍摄试卷">
+    <div class="modal-card camera-card">
+      <div class="modal-head">
+        <h3>拍摄试卷</h3>
+        <button id="cameraClose" class="icon-btn" type="button">×</button>
+      </div>
+      <video id="cameraVideo" autoplay playsinline muted></video>
+      <canvas id="cameraCanvas" hidden></canvas>
+      <p class="modal-note">把题目/作答放进取景框，拍完会先预览，再识别。</p>
+      <div class="modal-actions">
+        <button id="cameraCancel" class="ghost-btn" type="button">取消</button>
+        <button id="cameraCapture" class="primary-btn" type="button">拍摄</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="/static/app.js" defer></script>
+</body>
+</html>

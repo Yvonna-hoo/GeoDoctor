@@ -1,0 +1,229 @@
+{
+  "student": "demo",
+  "stats": {
+    "attempts": 4,
+    "earned": 22.8,
+    "total": 38.0,
+    "rate": 0.599
+  },
+  "dimensions": [
+    {
+      "dimension": "社科-市场",
+      "mastery": 0.4347,
+      "theta": 968.5,
+      "theta_effective": 968.5,
+      "attempts": 2,
+      "hits": 0,
+      "misses": 2,
+      "miss_rate": 1.0,
+      "streak": 2,
+      "last_seen": "2026-12-07T20:24:10",
+      "days_since": 0.0,
+      "status": "薄弱"
+    },
+    {
+      "dimension": "社科-政策",
+      "mastery": 0.4497,
+      "theta": 975.8,
+      "theta_effective": 975.8,
+      "attempts": 2,
+      "hits": 0,
+      "misses": 2,
+      "miss_rate": 1.0,
+      "streak": 2,
+      "last_seen": "2026-12-07T20:24:10",
+      "days_since": 0.0,
+      "status": "薄弱"
+    },
+    {
+      "dimension": "社科-土地地价",
+      "mastery": 0.4678,
+      "theta": 984.5,
+      "theta_effective": 984.5,
+      "attempts": 1,
+      "hits": 0,
+      "misses": 1,
+      "miss_rate": 1.0,
+      "streak": 1,
+      "last_seen": "2026-12-07T20:24:10",
+      "days_since": 0.0,
+      "status": "待巩固"
+    },
+    {
+      "dimension": "社科-技术",
+      "mastery": 0.5075,
+      "theta": 1003.6,
+      "theta_effective": 1003.6,
+      "attempts": 1,
+      "hits": 0,
+      "misses": 1,
+      "miss_rate": 1.0,
+      "streak": 1,
+      "last_seen": "2026-12-07T20:24:10",
+      "days_since": 0.0,
+      "status": "待巩固"
+    },
+    {
+      "dimension": "自然-水文",
+      "mastery": 0.5162,
+      "theta": 1007.8,
+      "theta_effective": 1007.8,
+      "attempts": 2,
+      "hits": 1,
+      "misses": 1,
+      "miss_rate": 0.5,
+      "streak": 0,
+      "last_seen": "2026-12-07T20:24:10",
+      "days_since": 0.0,
+      "status": "待巩固"
+    },
+    {
+      "dimension": "社科-交通",
+      "mastery": 0.5383,
+      "theta": 1018.4,
+      "theta_effective": 1018.4,
+      "attempts": 3,
+      "hits": 2,
+      "misses": 1,
+      "miss_rate": 0.333,
+      "streak": 0,
+      "last_seen": "2026-12-07T20:24:10",
+      "days_since": 0.0,
+      "status": "待巩固"
+    },
+    {
+      "dimension": "自然-土壤",
+      "mastery": 0.5393,
+      "theta": 1018.9,
+      "theta_effective": 1018.9,
+      "attempts": 2,
+      "hits": 1,
+      "misses": 1,
+      "miss_rate": 0.5,
+      "streak": 1,
+      "last_seen": "2026-12-07T20:24:10",
+      "days_since": 0.0,
+      "status": "待巩固"
+    },
+    {
+      "dimension": "社科-经济水平",
+      "mastery": 0.5509,
+      "theta": 1024.5,
+      "theta_effective": 1024.5,
+      "attempts": 1,
+      "hits": 1,
+      "misses": 0,
+      "miss_rate": 0.0,
+      "streak": 0,
+      "last_seen": "2026-12-07T20:24:10",
+      "days_since": 0.0,
+      "status": "待巩固"
+    },
+    {
+      "dimension": "自然-地质",
+      "mastery": 0.5509,
+      "theta": 1024.5,
+      "theta_effective": 1024.5,
+      "attempts": 1,
+      "hits": 1,
+      "misses": 0,
+      "miss_rate": 0.0,
+      "streak": 0,
+      "last_seen": "2026-12-07T20:24:10",
+      "days_since": 0.0,
+      "status": "待巩固"
+    },
+    {
+      "dimension": "自然-地形",
+      "mastery": 0.5703,
+      "theta": 1034.0,
+      "theta_effective": 1034.0,
+      "attempts": 2,
+      "hits": 2,
+      "misses": 0,
+      "miss_rate": 0.0,
+      "streak": 0,
+      "last_seen": "2026-12-07T20:24:10",
+      "days_since": 0.0,
+      "status": "待巩固"
+    },
+    {
+      "dimension": "社科-区域联系",
+      "mastery": 0.5888,
+      "theta": 1043.1,
+      "theta_effective": 1043.1,
+      "attempts": 2,
+      "hits": 2,
+      "misses": 0,
+      "miss_rate": 0.0,
+      "streak": 0,
+      "last_seen": "2026-12-07T20:24:10",
+      "days_since": 0.0,
+      "status": "待巩固"
+    },
+    {
+      "dimension": "自然-气候",
+      "mastery": 0.6013,
+      "theta": 1049.3,
+      "theta_effective": 1049.3,
+      "attempts": 3,
+      "hits": 3,
+      "misses": 0,
+      "miss_rate": 0.0,
+      "streak": 0,
+      "last_seen": "2026-12-07T20:24:10",
+      "days_since": 0.0,
+      "status": "待巩固"
+    }
+  ],
+  "modules": [
+    {
+      "module": "工业",
+      "module_id": "M-IND",
+      "tested_dimensions": 6,
+      "mastery": 0.4857
+    },
+    {
+      "module": "城市",
+      "module_id": "M-CITY",
+      "tested_dimensions": 6,
+      "mastery": 0.4962
+    },
+    {
+      "module": "区域发展",
+      "module_id": "M-REGION",
+      "tested_dimensions": 5,
+      "mastery": 0.5038
+    },
+    {
+      "module": "旅游与服务",
+      "module_id": "M-TOUR",
+      "tested_dimensions": 4,
+      "mastery": 0.506
+    },
+    {
+      "module": "农业",
+      "module_id": "M-AGRI",
+      "tested_dimensions": 9,
+      "mastery": 0.5139
+    },
+    {
+      "module": "人口",
+      "module_id": "M-POP",
+      "tested_dimensions": 5,
+      "mastery": 0.515
+    },
+    {
+      "module": "交通",
+      "module_id": "M-TRANS",
+      "tested_dimensions": 9,
+      "mastery": 0.53
+    },
+    {
+      "module": "资源与环境",
+      "module_id": "M-ECO",
+      "tested_dimensions": 6,
+      "mastery": 0.5307
+    }
+  ]
+}

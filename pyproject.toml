@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "geodoctor"
+version = "0.1.0"
+description = "GeoDoctor：高中人文地理综合题备考诊断、同维度变式、薄弱维度组卷与掌握度追踪"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { file = "LICENSE" }
+authors = [{ name = "GeoDoctor contributors" }]
+keywords = ["education", "geography", "diagnosis", "eduwork", "dsh-skill", "llm"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Operating System :: OS Independent",
+]
+dependencies = []
+
+[project.scripts]
+geodoctor = "geodoctor.cli:main"
+
+[tool.setuptools]
+packages = ["geodoctor"]
+
+[tool.setuptools.package-data]
+geodoctor = ["prompts/*.md", "web_assets/*", "ocr_windows.ps1"]
