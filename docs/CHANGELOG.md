@@ -1,5 +1,11 @@
 # 更新记录
 
+## 2026-12-19
+
+- README/COMPETITION 数字更新为 148 题（68 综合 + 80 选择）
+- 仓库已推送到 GitHub：https://github.com/Yvonna-hoo/GeoDoctor
+- 新增一键推送脚本（GitHub / Gitee）与移动端启动脚本
+
 ## 2026-12-13
 
 ### 数据
