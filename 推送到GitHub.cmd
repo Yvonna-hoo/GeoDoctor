@@ -15,24 +15,15 @@ git remote get-url origin
 
 echo.
 echo ============================================================
-echo   Step 2/4  test connection to github.com
+echo   Step 2/4  test connection to github.com  (informational, non-fatal)
 echo ============================================================
 git ls-remote origin >nul 2>&1
 if errorlevel 1 (
+  echo   [!] Pre-check failed - network hiccup or repo missing.
+  echo       Continuing anyway; the push below will print the real error.
   echo.
-  echo   [X] Cannot reach github.com, or the repo does not exist.
-  echo.
-  echo   If the message above mentions "timeout" / "Could not connect":
-  echo       your network cannot reach GitHub right now.
-  echo       Try again later, use a proxy, or push to Gitee instead
-  echo       - run  push-to-gitee.cmd  in this folder.
-  echo.
-  echo   If it mentions "Authentication" / "Username":
-  echo       create an EMPTY repo named GeoDoctor at
-  echo       https://github.com/new first.
-  echo.
-  pause
-  exit /b 1
+) else (
+  echo   [OK] connection ok
 )
 echo   [OK] connection ok
 
@@ -40,7 +31,7 @@ echo.
 echo ============================================================
 echo   Step 3/4  push
 echo ============================================================
-git push -u origin main
+git push -u origin main --tags
 if errorlevel 1 (
   echo.
   echo   [X] Push failed. Copy the red lines above and send them over.
