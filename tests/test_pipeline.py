@@ -98,14 +98,16 @@ class GeoDoctorTest(unittest.TestCase):
         diagnosis = self.engine.run(question, DEMO_ANSWERS["Q-CITY-001"], "t1")
         details = "".join(item["detail"] for item in diagnosis.misreads)
         self.assertIn("只答有利", details)
-        self.assertAlmostEqual(diagnosis.earned, 2.90, places=2)
+        # 3.8：改动后“缓解交通拥堵和房价”这类正面句按要素覆盖率给 0.6 档，
+        # 但仍明显低于满分，且“只答一面”的提示不变。
+        self.assertAlmostEqual(diagnosis.earned, 3.80, places=2)
 
     def test_measure_question_without_measures(self) -> None:
         question = self.questions["Q-ECO-001"]
         diagnosis = self.engine.run(question, DEMO_ANSWERS["Q-ECO-001"], "t1")
         details = "".join(item["detail"] for item in diagnosis.misreads)
         self.assertIn("未命中任何措施", details)
-        self.assertAlmostEqual(diagnosis.earned, 2.50, places=2)
+        self.assertAlmostEqual(diagnosis.earned, 2.65, places=2)
         measure_points = [p for p in diagnosis.points if p.role == "measure"]
         self.assertTrue(measure_points)
         self.assertTrue(all(p.status == "miss" for p in measure_points))

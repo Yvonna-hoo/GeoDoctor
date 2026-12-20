@@ -386,7 +386,8 @@
     return points.map((p) => {
       const fill = Math.max(0, Math.min(100, pct(p.credit)));
       const title = `${p.dimension}｜${p.weight} 分｜${statusLabel(p)}`;
-      return `<div class="seg ${p.status}" style="flex:${p.weight};--fill:${fill}%" title="${esc(title)}">${p.weight}</div>`;
+      const name = p.dimension.replace(/^(自然|社科)-/, "");
+      return `<div class="seg ${p.status}" style="flex:${p.weight};--fill:${fill}%" title="${esc(title)}"><span>${esc(name)}</span><b>${p.weight}</b></div>`;
     }).join("");
   }
 
@@ -399,7 +400,7 @@
       const rows = groupByDimension(points.filter(group.filter));
       const body = rows.length
         ? `<div class="dim-tiles">${rows.map((row) => `
-            <div class="dim-tile ${row.status}">
+            <div class="dim-tile ${row.status}" style="--fill:${pct(row.total ? row.earned / row.total : 0)}%">
               <span class="dt-name">${esc(row.dimension.replace(/^(自然|社科)-/, ""))}</span>
               <span class="dt-score">${num(row.earned)} / ${num(row.total)} 分</span>
             </div>`).join("")}</div>`

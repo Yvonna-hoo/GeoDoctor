@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>GeoDoctor · 人文地理智能体</title>
+  <link rel="icon" href="/static/logo.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/static/style.css">
 </head>
 <body>
@@ -11,17 +12,28 @@
     <aside class="sidebar">
       <div class="side-head">
         <a class="side-brand" href="#" data-view="home">
-          <span class="seal small">G</span>
+          <img class="brand-mark" src="/static/logo.svg" width="26" height="26" alt="">
           <span>GeoDoctor</span>
         </a>
       </div>
-      <button class="new-chat" type="button" data-view="home">＋ 新建</button>
+      <button class="new-chat" type="button" data-view="home">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+        新建
+      </button>
 
       <nav class="side-nav">
-        <button type="button" data-group="home" class="active"><span class="ni">⌂</span>首页</button>
-        <button type="button" data-group="diagnose"><span class="ni">◎</span>诊断</button>
-        <button type="button" data-group="bank"><span class="ni">▦</span>题库</button>
-        <button type="button" data-group="mine"><span class="ni">◔</span>我的</button>
+        <button type="button" data-group="home" class="active">
+          <span class="ni"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.6 10.6 12 3.6l8.4 7v9.3a.9.9 0 0 1-.9.9H4.5a.9.9 0 0 1-.9-.9z"/><path d="M9.6 20.8v-6.2h4.8v6.2"/></svg></span>首页
+        </button>
+        <button type="button" data-group="diagnose">
+          <span class="ni"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.6"/><path d="m15.4 8.6-1.9 4.9-4.9 1.9 1.9-4.9z"/></svg></span>诊断
+        </button>
+        <button type="button" data-group="bank">
+          <span class="ni"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3.4 8.4 4.7-8.4 4.7-8.4-4.7z"/><path d="m3.6 12.4 8.4 4.7 8.4-4.7"/><path d="m3.6 16.9 8.4 4.7 8.4-4.7"/></svg></span>题库
+        </button>
+        <button type="button" data-group="mine">
+          <span class="ni"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8.4" r="3.9"/><path d="M4.2 20.4c1.4-3.6 4.2-5.4 7.8-5.4s6.4 1.8 7.8 5.4"/></svg></span>我的
+        </button>
       </nav>
 
       <div class="side-recent">
@@ -48,6 +60,7 @@
           <p class="home-kicker">GEO DOCTOR · 人文地理</p>
           <h1>今天想让 GeoDoctor 看什么？</h1>
           <p class="home-sub">贴一道题和你的作答，或者从题库挑一道练；诊断完还能就这道题继续问。</p>
+          <p class="home-facts"><span>148 道真题</span><span>23 个采分维度</span><span>规则判定，可复核</span><span>本地运行，零依赖</span></p>
         </div>
 
         <form class="composer" id="homeForm">
@@ -62,26 +75,38 @@
 
         <div class="quick-grid">
           <button class="quick-card" type="button" data-view="paperdiagnose">
-            <span class="qc-ico">▣</span>
+            <span class="qc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6.8 3.2h7l5 5v12.6H6.8z"/><path d="M13.4 3.2v5.2h5"/><path d="M9.6 13.4h6M9.6 17h3.6"/></svg></span>
             <strong>诊断我的试卷</strong>
             <small>上传/拍摄，或贴题目 + 作答；题库外可让 AI 拆细则</small>
           </button>
           <button class="quick-card" type="button" data-view="diagnose">
-            <span class="qc-ico">◎</span>
+            <span class="qc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3.4 8.4 4.7-8.4 4.7-8.4-4.7z"/><path d="m3.6 12.4 8.4 4.7 8.4-4.7"/><path d="m3.6 16.9 8.4 4.7 8.4-4.7"/></svg></span>
             <strong>从题库练一道</strong>
-            <small>95 道真题，可按省份、题型、关键词挑</small>
+            <small>148 道真题，可按省份、题型、关键词挑</small>
           </button>
           <button class="quick-card" type="button" data-view="paper">
-            <span class="qc-ico">▤</span>
+            <span class="qc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4.6 6.2h14.8M4.6 12h9M4.6 17.8h9"/><path d="M17.8 15.2v6M14.8 18.2h6"/></svg></span>
             <strong>组一份诊断卷</strong>
             <small>按薄弱维度优先，带逐题理由</small>
           </button>
           <button class="quick-card" type="button" data-view="case">
-            <span class="qc-ico">✦</span>
+            <span class="qc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.2l2.2 5.2 5.4 1.9-4.4 3.6 1.3 5.7-4.5-2.9-4.5 2.9 1.3-5.7-4.4-3.6 5.4-1.9z"/></svg></span>
             <strong>案例生题</strong>
             <small>给一条新闻或案例，AI 按采分维度命一道题</small>
           </button>
         </div>
+
+        <aside class="home-rail">
+          <p class="rail-kicker">示例诊断 · 滇南咖啡区位（10 分）</p>
+          <div class="rail-score"><b>4.75</b><span>/ 10</span><em>待提升</em></div>
+          <ul class="rail-points">
+            <li class="hit"><i>✓</i><span>自然 · 土壤</span><b>1 / 1</b></li>
+            <li class="half"><i>◐</i><span>自然 · 气候</span><b>2.2 / 3</b></li>
+            <li class="miss"><i>✗</i><span>社科 · 市场</span><b>0 / 2</b></li>
+            <li class="miss"><i>✗</i><span>社科 · 交通</span><b>0 / 2</b></li>
+          </ul>
+          <p class="rail-note">“天气热、雨水多”意思对了，但没落到<b>“水热条件优越”</b>，所以只拿 75%；市场与交通两个维度整条缺失。</p>
+        </aside>
       </section>
 
       <section id="view-case" class="view hidden">

@@ -21,7 +21,9 @@ from .tagger import tag_question
 from .taxonomy import Taxonomy
 
 ASSIGN_THRESHOLD = 0.38
-SECONDARY_THRESHOLD = 0.62
+SECONDARY_THRESHOLD = 0.55
+SECONDARY_SLACK = 0.30
+SECONDARY_MAX = 2
 # 满分必须同时命中术语（点上的 terms）；只沾关键词不算答对。
 FULL_CREDIT = 0.90
 PARTIAL_CREDIT = 0.70
@@ -44,13 +46,16 @@ def _credit_of(score: float, terms_hit: bool = False) -> float:
 
     设计依据：高考评分里"术语不达标"要扣分——提到方向但没说对，
     只能拿很少的分；必须同时命中学科术语才给满分。
+    中间档按"覆盖了几个要素"分档，避免答到一半只拿零点几。
     """
     if score >= FULL_CREDIT and terms_hit:
         return 1.0      # 术语命中：满分
+    if score >= 0.85:
+        return 0.85     # 意思说全了，只是没用标准术语
     if score >= 0.70:
         return 0.6      # 同义表达：说对了，用词不标准
     if score >= 0.55:
-        return 0.3      # 只提到关键词：沾边
+        return 0.35     # 只提到关键词：沾边
     if score >= 0.45:
         return 0.2      # 语意接近但不成句
     return 0.0
@@ -110,6 +115,32 @@ def score_clause(
         best = max(best, 0.92)
         evidence.append({"kind": "term", "term": terms_hit[0], "negated": False, "strength": 0.92})
 
+    # 一句话里命中两个以上关键词，说明要素写得比较全，不能停在“沾边”档
+    kw_hits = [e for e in evidence if e["kind"] == "keyword" and not e["negated"]]
+    if len(kw_hits) >= 2:
+        best = max(best, 0.78)
+        evidence.append(
+            {"kind": "keyword_multi", "term": "+".join(e["term"] for e in kw_hits[:3]),
+             "negated": False, "strength": 0.78}
+        )
+
+    # 采分点常由多个要素组成（“交通改善，缩短时空距离，降低成本”）：
+    # 逐要素算覆盖率，答到两个要素以上不应判 0。
+    elements = [
+        re.sub(r"^答出", "", element).strip()
+        for element in re.split(r"[，、；。]", point.statement)
+    ]
+    elements = [element for element in elements if len(T.compact(element)) >= 4]
+    if len(elements) >= 3:
+        covered = sum(1 for element in elements if T.dice(clause, element) >= 0.40)
+        if covered >= 2:
+            coverage_score = min(0.72, 0.45 + 0.09 * covered)
+            best = max(best, coverage_score)
+            evidence.append(
+                {"kind": "element_coverage", "term": f"覆盖 {covered}/{len(elements)} 个要素",
+                 "negated": False, "strength": round(coverage_score, 2)}
+            )
+
     fuzzy = T.dice(clause, point.statement)
     fuzzy_score = 0.0
     if fuzzy >= 0.62:
@@ -168,6 +199,17 @@ def statement_polarity(statement: str) -> str:
     return "neutral"
 
 
+def clause_polarity(clause: str) -> str:
+    """句子自身的利弊倾向（只看明确标记词，模糊时返回 neutral）。"""
+    pos = any(word in clause for word in POSITIVE_MARKERS)
+    neg = any(word in clause for word in NEGATIVE_MARKERS)
+    if pos and not neg:
+        return "positive"
+    if neg and not pos:
+        return "negative"
+    return "neutral"
+
+
 class DiagnoseEngine:
     def __init__(self, taxonomy: Taxonomy):
         self.taxonomy = taxonomy
@@ -197,6 +239,13 @@ class DiagnoseEngine:
                     # 措施题里出现的是原因/条件句，不能按满分记措施采分点
                     penalty = 0.30
                 scored.append((point, score_clause(clause, point, penalize_negation, penalty)))
+            # 正面表述不能被判成“不利影响”的采分点
+            clause_pol = clause_polarity(clause)
+            if clause_pol == "positive":
+                scored = [
+                    (p, r) for p, r in scored
+                    if statement_polarity(p.statement) != "negative"
+                ]
             scored.sort(key=lambda item: item[1]["best"], reverse=True)
             best_point, best_result = scored[0] if scored else (None, {"best": 0.0})
             if best_point is None or best_result["best"] < ASSIGN_THRESHOLD:
@@ -206,15 +255,24 @@ class DiagnoseEngine:
                 {"clause": clause, "score": best_result["best"], "evidence": best_result["evidence"],
                  "terms_hit": best_result["terms_hit"]}
             )
-            # 一个语义单元可同时支撑相邻采分点（如“地形起伏大、桥隧比高”）
+            # 一个语义单元可同时支撑多个采分点（如“地形起伏大、桥隧比高”）
+            secondary = 0
+            best_polarity = statement_polarity(best_point.statement)
             for point, result in scored[1:]:
+                if secondary >= SECONDARY_MAX:
+                    break
+                # 利弊相反的采分点不能被同一句话同时支撑：
+                # “增加就业”不能算作“占用耕地”的作答。
+                if {best_polarity, statement_polarity(point.statement)} == {"positive", "negative"}:
+                    continue
                 if result["best"] >= SECONDARY_THRESHOLD and (
-                    best_result["best"] - result["best"] <= 0.15
+                    best_result["best"] - result["best"] <= SECONDARY_SLACK
                 ):
                     per_point[point.id].append(
                         {"clause": clause, "score": result["best"] * 0.85,
                          "evidence": result["evidence"], "terms_hit": result["terms_hit"]}
                     )
+                    secondary += 1
 
         results: list[PointResult] = []
         term_issues: list[dict] = []
